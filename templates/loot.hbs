@@ -1,0 +1,52 @@
+<div class="dml-frame">
+  <div class="dml-target">
+    <i class="fas fa-skull"></i>
+    <span class="dml-target-name">{{actorName}}</span>
+  </div>
+
+  {{#if items.length}}
+    <div class="dml-items">
+      {{#each items}}
+        <div
+          class="dml-item"
+          data-item-id="{{this.id}}"
+          data-rarity="{{this.rarity}}"
+        >
+          <div class="dml-icon">
+            <img src="{{this.img}}" alt="{{this.name}}" />
+
+            {{#if this.showQty}}
+              <span class="dml-qty">{{this.qty}}</span>
+            {{/if}}
+          </div>
+
+          <div class="dml-label">
+            <span class="dml-name">{{this.name}}</span>
+
+            {{#if this.levelLabel}}
+              <span class="dml-meta">{{this.levelLabel}}</span>
+            {{/if}}
+          </div>
+
+          <button
+            type="button"
+            class="dml-take"
+            data-item-id="{{this.id}}"
+          >
+            Взять
+          </button>
+        </div>
+      {{/each}}
+    </div>
+  {{else}}
+    <div class="dml-empty">
+      Труп пуст. Возможно, удача не на твоей стороне.
+    </div>
+  {{/if}}
+
+  <div class="dml-footer">
+    <span class="dml-hint">
+      Предметы, прошедшие шанс выпадения при смерти
+    </span>
+  </div>
+</div>

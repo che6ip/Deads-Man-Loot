@@ -1,0 +1,364 @@
+/* =====================================================
+   Dead's Man Loot — WoW-like loot window
+   ===================================================== */
+
+.deads-man-loot {
+  font-family: "Palatino Linotype", "Book Antiqua", "Georgia", serif;
+}
+
+.deads-man-loot .window-header {
+  background: linear-gradient(180deg, #241809 0%, #120b05 100%);
+  border-bottom: 1px solid #6b5327;
+  color: #f8d36b;
+  font-weight: bold;
+  text-shadow: 0 1px 2px #000;
+}
+
+.deads-man-loot .window-header .window-title {
+  color: #f8d36b;
+  text-shadow: 0 1px 2px #000;
+}
+
+.deads-man-loot .window-header .close,
+.deads-man-loot .window-header .dml-open-sheet-btn {
+  color: #ffd75e;
+  cursor: pointer;
+}
+
+.deads-man-loot .window-header .close:hover,
+.deads-man-loot .window-header .dml-open-sheet-btn:hover {
+  color: #fff2c7;
+  text-shadow: 0 0 8px rgba(255, 215, 130, 0.75);
+}
+
+.deads-man-loot .window-header .dml-open-sheet-btn {
+  margin-left: 6px;
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.deads-man-loot .window-content {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  background:
+    radial-gradient(circle at top, rgba(255, 215, 130, 0.08), transparent 30%),
+    linear-gradient(180deg, #17110b 0%, #0d0906 100%);
+  color: #ddd3bf;
+  border: 1px solid #000;
+}
+
+.dml-frame {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding: 10px;
+  border: 2px solid #7a5c22;
+  box-shadow:
+    inset 0 0 0 1px #1c1207,
+    inset 0 0 24px rgba(0, 0, 0, 0.65);
+  min-height: 100%;
+}
+
+.dml-target {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 10px;
+  border: 1px solid #5d4720;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 222, 142, 0.12), rgba(0, 0, 0, 0.18));
+  color: #ffd75e;
+  font-weight: bold;
+  text-shadow: 0 1px 2px #000;
+}
+
+.dml-target i {
+  color: #e8d7a8;
+}
+
+.dml-target-name {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dml-items {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.dml-item {
+  display: grid;
+  grid-template-columns: 44px 1fr auto;
+  align-items: center;
+  gap: 8px;
+  padding: 6px;
+  border: 1px solid #3f3016;
+  border-radius: 4px;
+  background:
+    linear-gradient(180deg, rgba(255, 255, 255, 0.03), rgba(0, 0, 0, 0.18));
+}
+
+.dml-item:hover {
+  border-color: #8f7134;
+  box-shadow:
+    0 0 8px rgba(255, 205, 86, 0.18),
+    inset 0 0 12px rgba(255, 205, 86, 0.06);
+  background:
+    linear-gradient(180deg, rgba(255, 229, 158, 0.08), rgba(0, 0, 0, 0.22));
+}
+
+.dml-icon {
+  position: relative;
+  width: 40px;
+  height: 40px;
+  border: 1px solid #7c6734;
+  background: #050505;
+  box-shadow: inset 0 0 8px #000;
+}
+
+.dml-icon img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  border: none;
+}
+
+.dml-qty {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  font-size: 11px;
+  font-weight: bold;
+  color: #ffd75e;
+  text-shadow: 0 1px 2px #000;
+}
+
+.dml-label {
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.dml-name {
+  display: block;
+  font-weight: bold;
+  text-shadow: 0 1px 2px #000;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.dml-meta {
+  display: block;
+  font-size: 12px;
+  color: #a59b83;
+}
+
+.dml-take {
+  border: 1px solid #6e5727;
+  border-radius: 3px;
+  background: linear-gradient(180deg, #4a3717 0%, #24190a 100%);
+  color: #ffd75e;
+  padding: 5px 10px;
+  font-size: 12px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 0.4px;
+  cursor: pointer;
+  text-shadow: 0 1px 2px #000;
+  box-shadow:
+    0 0 6px rgba(0, 0, 0, 0.5),
+    inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+
+.dml-take:hover {
+  border-color: #a58237;
+  color: #fff2c7;
+  box-shadow: 0 0 10px rgba(255, 215, 130, 0.25);
+}
+
+.dml-take:disabled {
+  opacity: 0.55;
+  cursor: default;
+  box-shadow: none;
+}
+
+.dml-empty {
+  padding: 18px 10px;
+  text-align: center;
+  color: #9b917d;
+  font-style: italic;
+  border: 1px dashed #4a3a1d;
+  border-radius: 4px;
+  background: rgba(0, 0, 0, 0.18);
+}
+
+.dml-footer {
+  display: flex;
+  justify-content: center;
+  padding-top: 2px;
+}
+
+.dml-hint {
+  font-size: 11px;
+  color: #8d826d;
+  text-shadow: 0 1px 2px #000;
+}
+
+/* Rarity colors (PF2e + D&D 5e) */
+
+.dml-item[data-rarity="common"] .dml-name { color: #e6e6e6; }
+.dml-item[data-rarity="uncommon"] .dml-name { color: #1eff00; }
+.dml-item[data-rarity="rare"] .dml-name { color: #0070ff; }
+.dml-item[data-rarity="unique"] .dml-name,
+.dml-item[data-rarity="veryRare"] .dml-name,
+.dml-item[data-rarity="very rare"] .dml-name { color: #a335ee; }
+.dml-item[data-rarity="legendary"] .dml-name { color: #ff8000; }
+.dml-item[data-rarity="artifact"] .dml-name { color: #e6cc80; }
+
+.dml-item[data-rarity="common"] .dml-icon { border-color: #7c6734; }
+.dml-item[data-rarity="uncommon"] .dml-icon { border-color: #1eff00; }
+.dml-item[data-rarity="rare"] .dml-icon { border-color: #0070ff; }
+.dml-item[data-rarity="unique"] .dml-icon,
+.dml-item[data-rarity="veryRare"] .dml-icon,
+.dml-item[data-rarity="very rare"] .dml-icon { border-color: #a335ee; }
+.dml-item[data-rarity="legendary"] .dml-icon { border-color: #ff8000; }
+.dml-item[data-rarity="artifact"] .dml-icon { border-color: #e6cc80; }
+
+/* Scrollbar */
+
+.deads-man-loot .window-content::-webkit-scrollbar {
+  width: 8px;
+}
+
+.deads-man-loot .window-content::-webkit-scrollbar-track {
+  background: #15100a;
+}
+
+.deads-man-loot .window-content::-webkit-scrollbar-thumb {
+  background: #5d4720;
+  border: 1px solid #1d130a;
+  border-radius: 4px;
+}
+
+/* ============================================================
+   Кнопка процента в хеддере карточки предмета (D&D 5e)
+   ============================================================ */
+
+.deads-man-loot-percent-btn {
+  margin-left: 6px;
+  margin-right: 6px;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  cursor: pointer;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.deads-man-loot-percent-btn:hover {
+  text-shadow: 0 0 8px var(--color-shadow-primary, #ff6400);
+}
+
+/* Окно выбора процента */
+
+.deads-man-loot-drop-chance-form .form-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.deads-man-loot-drop-chance-form input {
+  flex: 1;
+}
+
+/* ============================================================
+   Инпут шанса дропа в сайдбаре карточки предмета (PF2e, под Price)
+   ============================================================ */
+
+.deads-man-loot-percent-row.form-group {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 4px;
+  padding: 2px 0;
+}
+
+.deads-man-loot-percent-row.form-group label {
+  flex: 1;
+  font-weight: bold;
+  margin: 0;
+}
+
+.deads-man-loot-percent-input {
+  width: 70px;
+  padding: 2px 6px;
+  border: 1px solid #6e5727;
+  border-radius: 3px;
+  background: #f0f0f0;
+  color: #000;
+  font-weight: bold;
+  font-size: 13px;
+  text-align: center;
+}
+
+.deads-man-loot-percent-input:focus {
+  outline: none;
+  border-color: #ffd75e;
+  box-shadow: 0 0 6px rgba(255, 215, 94, 0.4);
+  background: #fff;
+}
+
+/* ============================================================
+   Шанс дропа в инвентаре НПС: бейдж на иконке (icon mode)
+   Цвета задаются из настроек модуля (inline-стили),
+   здесь только базовая геометрия.
+   ============================================================ */
+
+.dml-inv-chance {
+  position: absolute;
+  right: 2px;
+  bottom: 1px;
+  padding: 0 3px;
+  font-size: 9px;
+  line-height: 1.2;
+  border-radius: 2px;
+  text-shadow: none;
+  opacity: 0.95;
+  pointer-events: none;
+  z-index: 20;
+  font-weight: bold;
+}
+
+.dml-inv-chance[data-default="true"] {
+  opacity: 0.6;
+}
+
+/* ============================================================
+   Шанс дропа в инвентаре НПС: текст в скобках (name mode)
+   ============================================================ */
+
+.dml-inv-chance-text {
+  font-size: 10px;
+  font-weight: bold;
+  opacity: 0.9;
+  white-space: nowrap;
+  display: inline !important;
+  overflow: visible !important;
+  padding: 0 2px;
+  border-radius: 2px;
+  text-shadow: none;
+}
+
+.dml-inv-chance-text[data-default="true"] {
+  opacity: 0.5;
+}
